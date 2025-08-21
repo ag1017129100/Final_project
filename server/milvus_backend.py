@@ -21,7 +21,7 @@ embedding_model = SentenceTransformer('BAAI/bge-large-en-v1.5')
 device = "cuda" if torch.cuda.is_available() else "cpu"
 caption_processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
 caption_model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base").to(device)
-groq.api_key = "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"
+groq.api_key = ""
 
 # ───────────── Milvus Setup ─────────────
 EMBED_DIM = 1024
@@ -249,7 +249,7 @@ async def ask_query(question: str = Form(...)):
 
         # 🤖 Call Groq LLM
         llm = ChatGroq(
-            groq_api_key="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",
+            groq_api_key="",
             model_name="deepseek-r1-distill-llama-70b"
         )
 
@@ -360,7 +360,7 @@ async def ask_query_for_factory(factory_id: str = Path(...), question: str = For
 
         context = "\n\n".join([hit.entity.get("content") for hit in results[0]])
         llm = ChatGroq(
-            groq_api_key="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",
+            groq_api_key="",
             model_name="deepseek-r1-distill-llama-70b"
         )
         prompt = f"User Question: {query}\n\nRelevant Context:\n{context}"
